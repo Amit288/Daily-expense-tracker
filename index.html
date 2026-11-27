@@ -2,36 +2,25 @@
 <html>
 <head>
 <title>Daily Expense Tracker</title>
-<style>
-body { font-family: Arial; text-align: center; padding: 20px; }
-input { padding: 10px; margin: 5px; }
-button { padding: 10px 15px; background: green; color: white; border: none; }
-#list { margin-top: 20px; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>Mera Daily Kharcha</h1>
+<h1>Daily Expense Tracker</h1>
+<p>Track your daily kharcha easily</p>
+
 <input id="name" placeholder="Kya kharida?">
 <input id="amount" type="number" placeholder="Kitne Rs?">
+<select id="category">
+  <option>Khana</option>
+  <option>Travel</option>
+  <option>Shopping</option>
+  <option>Other</option>
+</select>
 <button onclick="addExpense()">Add Karo</button>
 
 <div id="list"></div>
 <h2>Total: Rs <span id="total">0</span></h2>
 
-<script>
-let total = 0;
-function addExpense(){
-  let n = document.getElementById('name').value;
-  let a = document.getElementById('amount').value;
-  if(n == "" || a == ""){ alert("Dono bharo"); return; }
-  total = total + Number(a);
-  document.getElementById('total').innerText = total;
-  let div = document.createElement('div');
-  div.innerText = n + " - Rs " + a;
-  document.getElementById('list').appendChild(div);
-  document.getElementById('name').value = "";
-  document.getElementById('amount').value = "";
-}
-</script>
+<script src="script.js"></script>
 </body>
 </html>
